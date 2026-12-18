@@ -48,6 +48,16 @@ class Task:
         """Mark the task as completed."""
         self.status = "completed"
 
+    def to_dict(self):
+        """Convert the task object into a dictionary."""
+        return {
+            "id": self.id,
+            "title": self.title,
+            "status": self.status,
+            "assigned_to_id": self.assigned_to.id,
+            "project_id": self.project.id
+        }
+
     @classmethod
     def get_all_tasks(cls):
         """Return all registered tasks."""
