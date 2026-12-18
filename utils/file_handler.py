@@ -1,3 +1,4 @@
+
 import json
 import os
 
@@ -19,3 +20,9 @@ def initialize_database():
 
         with open(DATABASE_FILE, "w", encoding="utf-8") as file:
             json.dump(data, file, indent=4)
+
+
+def save_data(data):
+    """Save application data to the JSON database."""
+    with open(DATABASE_FILE, "w", encoding="utf-8") as file:
+        json.dump(data, file, indent=4)

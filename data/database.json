@@ -1,5 +1,9 @@
 {
-    "users": [],
+    "users": [
+        {
+            "name": "Alex"
+        }
+    ],
     "projects": [],
     "tasks": []
 }
