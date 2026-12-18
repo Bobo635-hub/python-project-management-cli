@@ -92,3 +92,23 @@ def test_load_data_when_file_is_missing(tmp_path, monkeypatch):
         "projects": [],
         "tasks": []
     }
+
+def test_load_data_when_json_is_invalid(tmp_path, monkeypatch):
+    """Test that an empty structure is returned for invalid JSON."""
+    test_file = tmp_path / "invalid.json"
+
+    with open(test_file, "w", encoding="utf-8") as file:
+        file.write("invalid json content")
+
+    monkeypatch.setattr(
+        "utils.file_handler.DATABASE_FILE",
+        str(test_file)
+    )
+
+    data = load_data()
+
+    assert data == {
+        "users": [],
+        "projects": [],
+        "tasks": []
+    }
