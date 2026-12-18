@@ -1,9 +1,14 @@
+
 class Task:
     """Represent a task belonging to a project."""
 
     tasks = []
+    next_id = 1
 
     def __init__(self, title, assigned_to, project, status="pending"):
+        self.id = Task.next_id
+        Task.next_id += 1
+
         self.title = title
         self.status = status
         self.assigned_to = assigned_to
