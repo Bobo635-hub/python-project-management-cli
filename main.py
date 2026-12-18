@@ -24,3 +24,26 @@ def add_user(args):
     user = User(args.name, args.email)
     save_application_data()
     print(f"User '{user.name}' added successfully with ID {user.id}.")
+
+def add_project(args):
+    """Create and save a new project."""
+    users = User.get_all_users()
+
+    owner = next(
+        (user for user in users if user.name == args.user),
+        None
+    )
+
+    if owner is None:
+        print(f"User '{args.user}' not found.")
+        return
+
+    project = Project(
+        args.title,
+        args.description,
+        args.due_date,
+        owner
+    )
+
+    save_application_data()
+    print(f"Project '{project.title}' added successfully.")    
