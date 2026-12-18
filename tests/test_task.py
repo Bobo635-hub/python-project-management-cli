@@ -55,3 +55,19 @@ def test_mark_task_as_completed():
     task.mark_completed()
 
     assert task.status == "completed"
+
+def test_task_rejects_empty_title():
+    """Test that a task cannot have an empty title."""
+    import pytest
+
+    user = User("Alex", "alex@example.com")
+
+    project = Project(
+        "CLI Tool",
+        "Project management application",
+        "2027-01-30",
+        user
+    )
+
+    with pytest.raises(ValueError):
+        Task("", user, project)
