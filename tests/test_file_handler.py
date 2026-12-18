@@ -1,6 +1,11 @@
+
 import json
 
-from utils.file_handler import initialize_database, DATABASE_FILE
+from utils.file_handler import (
+    initialize_database,
+    save_data,
+    load_data
+)
 
 
 def test_initialize_database(tmp_path, monkeypatch):
@@ -25,8 +30,6 @@ def test_initialize_database(tmp_path, monkeypatch):
         "tasks": []
     }
 
-from utils.file_handler import save_data
-
 
 def test_save_data(tmp_path, monkeypatch):
     """Test that application data is saved to the JSON file."""
@@ -49,3 +52,26 @@ def test_save_data(tmp_path, monkeypatch):
         saved_data = json.load(file)
 
     assert saved_data == data
+
+
+def test_load_data(tmp_path, monkeypatch):
+    """Test that application data is loaded from the JSON file."""
+    test_file = tmp_path / "database.json"
+
+    data = {
+        "users": [{"id": 1, "name": "Alex"}],
+        "projects": [],
+        "tasks": []
+    }
+
+    with open(test_file, "w", encoding="utf-8") as file:
+        json.dump(data, file)
+
+    monkeypatch.setattr(
+        "utils.file_handler.DATABASE_FILE",
+        str(test_file)
+    )
+
+    loaded_data = load_data()
+
+    assert loaded_data == data
