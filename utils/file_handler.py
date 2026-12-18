@@ -2,6 +2,7 @@
 import json
 import os
 
+
 DATABASE_FILE = os.path.join(
     os.path.dirname(os.path.dirname(__file__)),
     "data",
@@ -48,3 +49,15 @@ def load_data():
             "tasks": []
         }
 
+
+def serialize_data():
+    """Convert all registered objects into dictionaries for JSON storage."""
+    from models.user import User
+    from models.project import Project
+    from models.task import Task
+
+    return {
+        "users": [user.to_dict() for user in User.get_all_users()],
+        "projects": [project.to_dict() for project in Project.get_all_projects()],
+        "tasks": [task.to_dict() for task in Task.get_all_tasks()]
+    }
