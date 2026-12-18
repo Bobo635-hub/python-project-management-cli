@@ -14,3 +14,10 @@ def test_user_rejects_empty_name():
 
     with pytest.raises(ValueError):
         User("", "rachel@example.com")  
+
+def test_user_rejects_empty_email():
+    """Test that a user cannot have an empty email."""
+    import pytest
+
+    with pytest.raises(ValueError):
+        User("Rachel", "")
