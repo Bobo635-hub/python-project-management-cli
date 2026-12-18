@@ -85,4 +85,20 @@ def list_users(args):
         return
 
     for user in users:
-        print(f"ID: {user.id} | Name: {user.name} | Email: {user.email}")       
+        print(f"ID: {user.id} | Name: {user.name} | Email: {user.email}")
+
+def list_projects(args):
+    """Display all registered projects."""
+    projects = Project.get_all_projects()
+
+    if not projects:
+        print("No projects found.")
+        return
+
+    for project in projects:
+        print(
+            f"ID: {project.id} | "
+            f"Title: {project.title} | "
+            f"Owner: {project.owner.name} | "
+            f"Due date: {project.due_date}"
+        )       
