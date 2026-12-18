@@ -5,7 +5,8 @@ from utils.file_handler import (
     initialize_database,
     save_data,
     load_data,
-    serialize_data
+    serialize_data,
+    deserialize_data
 )
 
 
@@ -151,3 +152,62 @@ def test_serialize_data():
     assert data["users"][0]["name"] == "Alex"
     assert data["projects"][0]["title"] == "CLI Tool"
     assert data["tasks"][0]["title"] == "Build CLI"
+
+
+def test_deserialize_data(tmp_path, monkeypatch):
+    """Test that objects are rebuilt from the JSON database."""
+    test_file = tmp_path / "database.json"
+
+    data = {
+        "users": [
+            {
+                "id": 1,
+                "name": "Alex",
+                "email": "alex@example.com"
+            }
+        ],
+        "projects": [
+            {
+                "id": 1,
+                "title": "CLI Tool",
+                "description": "Project management application",
+                "due_date": "2027-01-30",
+                "owner_id": 1
+            }
+        ],
+        "tasks": [
+            {
+                "id": 1,
+                "title": "Build CLI",
+                "status": "pending",
+                "assigned_to_id": 1,
+                "project_id": 1
+            }
+        ]
+    }
+
+    with open(test_file, "w", encoding="utf-8") as file:
+        json.dump(data, file)
+
+    monkeypatch.setattr(
+        "utils.file_handler.DATABASE_FILE",
+        str(test_file)
+    )
+
+    result = deserialize_data()
+
+    assert len(result["users"]) == 1
+    assert len(result["projects"]) == 1
+    assert len(result["tasks"]) == 1
+
+    user = result["users"][0]
+    project = result["projects"][0]
+    task = result["tasks"][0]
+
+    assert user.name == "Alex"
+    assert project.title == "CLI Tool"
+    assert project.owner == user
+    assert task.title == "Build CLI"
+    assert task.assigned_to == user
+    assert task.project == project
+    assert task.status == "pending"
