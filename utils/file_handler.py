@@ -1,0 +1,21 @@
+import json
+import os
+
+DATABASE_FILE = os.path.join(
+    os.path.dirname(os.path.dirname(__file__)),
+    "data",
+    "database.json"
+)
+
+
+def initialize_database():
+    """Create the database file with an empty structure if it does not exist."""
+    if not os.path.exists(DATABASE_FILE) or os.path.getsize(DATABASE_FILE) == 0:
+        data = {
+            "users": [],
+            "projects": [],
+            "tasks": []
+        }
+
+        with open(DATABASE_FILE, "w", encoding="utf-8") as file:
+            json.dump(data, file, indent=4)
