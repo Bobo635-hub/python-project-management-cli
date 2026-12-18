@@ -29,6 +29,17 @@ class User(Person):
         }
 
     @classmethod
+    def from_dict(cls, data):
+        """Create a user object from a dictionary."""
+        user = cls(data["name"], data["email"])
+        user.id = data["id"]
+
+        if user.id >= cls.next_id:
+            cls.next_id = user.id + 1
+
+        return user
+
+    @classmethod
     def get_all_users(cls):
         """Return all registered users."""
         return cls.users
