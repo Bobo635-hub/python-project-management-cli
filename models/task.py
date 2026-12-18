@@ -13,7 +13,9 @@ class Task:
         self.status = status
         self.assigned_to = assigned_to
         self.project = project
+
         Task.tasks.append(self)
+        project.add_task(self)
 
     @property
     def title(self):
