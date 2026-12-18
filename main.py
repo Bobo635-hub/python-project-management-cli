@@ -1,3 +1,4 @@
+
 import argparse
 
 from models.user import User
@@ -11,8 +12,15 @@ from utils.file_handler import (
     deserialize_data
 )
 
+
 def save_application_data():
     """Save all application objects to the JSON database."""
     data = serialize_data()
     save_data(data)
-    
+
+
+def add_user(args):
+    """Create and save a new user."""
+    user = User(args.name, args.email)
+    save_application_data()
+    print(f"User '{user.name}' added successfully with ID {user.id}.")
