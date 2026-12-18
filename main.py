@@ -118,4 +118,22 @@ def list_tasks(args):
             f"Status: {task.status} | "
             f"Project: {task.project.title} | "
             f"Assigned to: {task.assigned_to.name}"
-        )       
+        )
+
+def complete_task(args):
+    """Mark an existing task as completed."""
+    tasks = Task.get_all_tasks()
+
+    task = next(
+        (task for task in tasks if task.id == args.task_id),
+        None
+    )
+
+    if task is None:
+        print(f"Task with ID {args.task_id} not found.")
+        return
+
+    task.mark_completed()
+    save_application_data()
+
+    print(f"Task '{task.title}' marked as completed.")       
