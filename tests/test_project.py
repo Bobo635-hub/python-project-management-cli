@@ -39,3 +39,12 @@ def test_user_can_have_multiple_projects():
     assert project1 in user.projects
     assert project2 in user.projects
     assert len(user.projects) == 2
+
+def test_project_rejects_empty_title():
+    """Test that a project cannot have an empty title."""
+    import pytest
+
+    user = User("Alex", "alex@example.com")
+
+    with pytest.raises(ValueError):
+        Project("", "Project description", "2027-01-30", user)
