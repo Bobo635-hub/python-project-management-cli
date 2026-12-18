@@ -46,4 +46,32 @@ def add_project(args):
     )
 
     save_application_data()
-    print(f"Project '{project.title}' added successfully.")    
+    print(f"Project '{project.title}' added successfully.")
+
+def add_task(args):
+    """Create and save a new task."""
+    projects = Project.get_all_projects()
+    users = User.get_all_users()
+
+    project = next(
+        (project for project in projects if project.title == args.project),
+        None
+    )
+
+    assigned_user = next(
+        (user for user in users if user.name == args.assigned_to),
+        None
+    )
+
+    if project is None:
+        print(f"Project '{args.project}' not found.")
+        return
+
+    if assigned_user is None:
+        print(f"User '{args.assigned_to}' not found.")
+        return
+
+    task = Task(args.title, assigned_user, project)
+
+    save_application_data()
+    print(f"Task '{task.title}' added successfully.")        
