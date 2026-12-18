@@ -9,6 +9,7 @@ class User(Person):
     next_id = 1
 
     def __init__(self, name, email):
+        """Initialize a user with a name, email, and unique ID."""
         super().__init__(name, email)
         self.id = User.next_id
         User.next_id += 1
@@ -19,6 +20,14 @@ class User(Person):
         """Add a project to the user's project collection."""
         if project not in self.projects:
             self.projects.append(project)
+
+    def update_details(self, name=None, email=None):
+        """Update the user's name or email address."""
+        if name is not None:
+            self.name = name
+
+        if email is not None:
+            self.email = email
 
     def to_dict(self):
         """Convert the user object into a dictionary."""

@@ -21,3 +21,15 @@ def test_user_rejects_empty_email():
 
     with pytest.raises(ValueError):
         User("Rachel", "")
+
+def test_update_user_details():
+    """Test that a user's name and email can be updated."""
+    user = User("Rachel", "rachel@example.com")
+
+    user.update_details(
+        name="Rachel Wanjohi",
+        email="rachel.wanjohi@example.com"
+    )
+
+    assert user.name == "Rachel Wanjohi"
+    assert user.email == "rachel.wanjohi@example.com"
