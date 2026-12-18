@@ -38,3 +38,20 @@ def test_project_can_have_multiple_tasks():
     assert task1 in project.tasks
     assert task2 in project.tasks
     assert len(project.tasks) == 2
+
+def test_mark_task_as_completed():
+    """Test that a task can be marked as completed."""
+    user = User("Alex", "alex@example.com")
+
+    project = Project(
+        "CLI Tool",
+        "Project management application",
+        "2027-01-30",
+        user
+    )
+
+    task = Task("Build CLI", user, project)
+
+    task.mark_completed()
+
+    assert task.status == "completed"
