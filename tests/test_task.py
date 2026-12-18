@@ -71,3 +71,19 @@ def test_task_rejects_empty_title():
 
     with pytest.raises(ValueError):
         Task("", user, project)
+
+def test_task_rejects_invalid_status():
+    """Test that a task rejects an invalid status."""
+    import pytest
+
+    user = User("Alex", "alex@example.com")
+
+    project = Project(
+        "CLI Tool",
+        "Project management application",
+        "2027-01-30",
+        user
+    )
+
+    with pytest.raises(ValueError):
+        Task("Build CLI", user, project, status="invalid")
