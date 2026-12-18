@@ -14,7 +14,9 @@ class Project:
         self.due_date = due_date
         self.owner = owner
         self.tasks = []
+
         Project.projects.append(self)
+        owner.add_project(self)
 
     @property
     def title(self):
