@@ -47,6 +47,16 @@ class Project:
         if task not in self.tasks:
             self.tasks.append(task)
 
+    def to_dict(self):
+        """Convert the project object into a dictionary."""
+        return {
+            "id": self.id,
+            "title": self.title,
+            "description": self.description,
+            "due_date": self.due_date,
+            "owner_id": self.owner.id
+        }
+
     @classmethod
     def get_all_projects(cls):
         """Return all registered projects."""
