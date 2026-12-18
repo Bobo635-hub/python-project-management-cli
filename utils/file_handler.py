@@ -26,3 +26,10 @@ def save_data(data):
     """Save application data to the JSON database."""
     with open(DATABASE_FILE, "w", encoding="utf-8") as file:
         json.dump(data, file, indent=4)
+
+
+def load_data():
+    """Load application data from the JSON database."""
+    with open(DATABASE_FILE, "r", encoding="utf-8") as file:
+        return json.load(file)
+       
