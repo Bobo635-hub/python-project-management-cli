@@ -1,6 +1,9 @@
 
 import argparse
 
+from rich.console import Console
+from rich.table import Table
+
 from models.user import User
 from models.project import Project
 from models.task import Task
@@ -13,6 +16,9 @@ from utils.file_handler import (
 )
 
 
+console = Console()
+
+
 def save_application_data():
     """Save all application objects to the JSON database."""
     data = serialize_data()
@@ -23,7 +29,11 @@ def add_user(args):
     """Create and save a new user."""
     user = User(args.name, args.email)
     save_application_data()
-    print(f"User '{user.name}' added successfully with ID {user.id}.")
+
+    console.print(
+        f"User '[bold green]{user.name}[/bold green]' "
+        f"added successfully with ID {user.id}."
+    )
 
 
 def add_project(args):
@@ -36,7 +46,7 @@ def add_project(args):
     )
 
     if owner is None:
-        print(f"User '{args.user}' not found.")
+        console.print(f"[bold red]User '{args.user}' not found.[/bold red]")
         return
 
     project = Project(
@@ -47,7 +57,11 @@ def add_project(args):
     )
 
     save_application_data()
-    print(f"Project '{project.title}' added successfully.")
+
+    console.print(
+        f"Project '[bold green]{project.title}[/bold green]' "
+        "added successfully."
+    )
 
 
 def add_task(args):
@@ -66,68 +80,103 @@ def add_task(args):
     )
 
     if project is None:
-        print(f"Project '{args.project}' not found.")
+        console.print(
+            f"[bold red]Project '{args.project}' not found.[/bold red]"
+        )
         return
 
     if assigned_user is None:
-        print(f"User '{args.assigned_to}' not found.")
+        console.print(
+            f"[bold red]User '{args.assigned_to}' not found.[/bold red]"
+        )
         return
 
     task = Task(args.title, assigned_user, project)
 
     save_application_data()
-    print(f"Task '{task.title}' added successfully.")
+
+    console.print(
+        f"Task '[bold green]{task.title}[/bold green]' "
+        "added successfully."
+    )
 
 
 def list_users(args):
-    """Display all registered users."""
+    """Display all registered users in a Rich table."""
     users = User.get_all_users()
 
     if not users:
-        print("No users found.")
+        console.print("[yellow]No users found.[/yellow]")
         return
 
+    table = Table(title="Registered Users", show_lines=True)
+
+    table.add_column("ID", style="cyan", justify="center")
+    table.add_column("Name", style="green")
+    table.add_column("Email", style="magenta")
+
     for user in users:
-        print(
-            f"ID: {user.id} | "
-            f"Name: {user.name} | "
-            f"Email: {user.email}"
+        table.add_row(
+            str(user.id),
+            user.name,
+            user.email
         )
+
+    console.print(table)
 
 
 def list_projects(args):
-    """Display all registered projects."""
+    """Display all registered projects in a Rich table."""
     projects = Project.get_all_projects()
 
     if not projects:
-        print("No projects found.")
+        console.print("[yellow]No projects found.[/yellow]")
         return
 
+    table = Table(title="Registered Projects", show_lines=True)
+
+    table.add_column("ID", style="cyan", justify="center")
+    table.add_column("Title", style="green")
+    table.add_column("Owner", style="magenta")
+    table.add_column("Due Date", style="yellow")
+
     for project in projects:
-        print(
-            f"ID: {project.id} | "
-            f"Title: {project.title} | "
-            f"Owner: {project.owner.name} | "
-            f"Due date: {project.due_date}"
+        table.add_row(
+            str(project.id),
+            project.title,
+            project.owner.name,
+            str(project.due_date)
         )
+
+    console.print(table)
 
 
 def list_tasks(args):
-    """Display all registered tasks."""
+    """Display all registered tasks in a Rich table."""
     tasks = Task.get_all_tasks()
 
     if not tasks:
-        print("No tasks found.")
+        console.print("[yellow]No tasks found.[/yellow]")
         return
 
+    table = Table(title="Registered Tasks", show_lines=True)
+
+    table.add_column("ID", style="cyan", justify="center")
+    table.add_column("Title", style="green")
+    table.add_column("Status", style="yellow")
+    table.add_column("Project", style="blue")
+    table.add_column("Assigned To", style="magenta")
+
     for task in tasks:
-        print(
-            f"ID: {task.id} | "
-            f"Title: {task.title} | "
-            f"Status: {task.status} | "
-            f"Project: {task.project.title} | "
-            f"Assigned to: {task.assigned_to.name}"
+        table.add_row(
+            str(task.id),
+            task.title,
+            task.status,
+            task.project.title,
+            task.assigned_to.name
         )
+
+    console.print(table)
 
 
 def complete_task(args):
@@ -140,13 +189,18 @@ def complete_task(args):
     )
 
     if task is None:
-        print(f"Task with ID {args.task_id} not found.")
+        console.print(
+            f"[bold red]Task with ID {args.task_id} not found.[/bold red]"
+        )
         return
 
     task.mark_completed()
     save_application_data()
 
-    print(f"Task '{task.title}' marked as completed.")
+    console.print(
+        f"Task '[bold green]{task.title}[/bold green]' "
+        "marked as completed."
+    )
 
 
 def create_parser():
