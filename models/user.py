@@ -20,6 +20,14 @@ class User(Person):
         if project not in self.projects:
             self.projects.append(project)
 
+    def to_dict(self):
+        """Convert the user object into a dictionary."""
+        return {
+            "id": self.id,
+            "name": self.name,
+            "email": self.email
+        }
+
     @classmethod
     def get_all_users(cls):
         """Return all registered users."""
