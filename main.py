@@ -101,4 +101,21 @@ def list_projects(args):
             f"Title: {project.title} | "
             f"Owner: {project.owner.name} | "
             f"Due date: {project.due_date}"
+        )
+
+def list_tasks(args):
+    """Display all registered tasks."""
+    tasks = Task.get_all_tasks()
+
+    if not tasks:
+        print("No tasks found.")
+        return
+
+    for task in tasks:
+        print(
+            f"ID: {task.id} | "
+            f"Title: {task.title} | "
+            f"Status: {task.status} | "
+            f"Project: {task.project.title} | "
+            f"Assigned to: {task.assigned_to.name}"
         )       
