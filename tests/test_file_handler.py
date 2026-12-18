@@ -24,3 +24,28 @@ def test_initialize_database(tmp_path, monkeypatch):
         "projects": [],
         "tasks": []
     }
+
+from utils.file_handler import save_data
+
+
+def test_save_data(tmp_path, monkeypatch):
+    """Test that application data is saved to the JSON file."""
+    test_file = tmp_path / "database.json"
+
+    monkeypatch.setattr(
+        "utils.file_handler.DATABASE_FILE",
+        str(test_file)
+    )
+
+    data = {
+        "users": [{"id": 1, "name": "Alex"}],
+        "projects": [],
+        "tasks": []
+    }
+
+    save_data(data)
+
+    with open(test_file, "r", encoding="utf-8") as file:
+        saved_data = json.load(file)
+
+    assert saved_data == data
