@@ -20,3 +20,21 @@ def test_task_creation():
     assert task.status == "pending"
     assert task.assigned_to == user
     assert task.project == project
+
+def test_project_can_have_multiple_tasks():
+    """Test that a project can contain multiple tasks."""
+    user = User("Alex", "alex@example.com")
+
+    project = Project(
+        "CLI Tool",
+        "Project management application",
+        "2027-01-30",
+        user
+    )
+
+    task1 = Task("Create models", user, project)
+    task2 = Task("Build CLI", user, project)
+
+    assert task1 in project.tasks
+    assert task2 in project.tasks
+    assert len(project.tasks) == 2
