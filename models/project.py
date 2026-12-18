@@ -1,9 +1,14 @@
+
 class Project:
     """Represent a project owned by a user."""
 
     projects = []
+    next_id = 1
 
     def __init__(self, title, description, due_date, owner):
+        self.id = Project.next_id
+        Project.next_id += 1
+
         self.title = title
         self.description = description
         self.due_date = due_date
@@ -30,7 +35,7 @@ class Project:
 
     @description.setter
     def description(self, value):
-        """Set the project description."""
+        """Set the project description after validation."""
         if not value or not value.strip():
             raise ValueError("Project description cannot be empty.")
         self._description = value.strip()
