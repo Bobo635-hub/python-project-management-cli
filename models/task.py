@@ -59,6 +59,39 @@ class Task:
         }
 
     @classmethod
+    def from_dict(cls, data, users, projects):
+        """Create a task object and reconnect it to its user and project."""
+        assigned_user = next(
+            (user for user in users if user.id == data["assigned_to_id"]),
+            None
+        )
+
+        project = next(
+            (project for project in projects if project.id == data["project_id"]),
+            None
+        )
+
+        if assigned_user is None:
+            raise ValueError("Assigned user not found.")
+
+        if project is None:
+            raise ValueError("Task project not found.")
+
+        task = cls(
+            data["title"],
+            assigned_user,
+            project,
+            data["status"]
+        )
+
+        task.id = data["id"]
+
+        if task.id >= cls.next_id:
+            cls.next_id = task.id + 1
+
+        return task
+
+    @classmethod
     def get_all_tasks(cls):
         """Return all registered tasks."""
         return cls.tasks
