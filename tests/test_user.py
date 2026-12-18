@@ -7,3 +7,10 @@ def test_user_creation():
 
     assert user.name == "Rachel"
     assert user.email == "rachel@example.com"
+
+def test_user_rejects_empty_name():
+    """Test that a user cannot have an empty name."""
+    import pytest
+
+    with pytest.raises(ValueError):
+        User("", "rachel@example.com")  
