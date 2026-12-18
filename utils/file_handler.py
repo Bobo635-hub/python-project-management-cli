@@ -30,6 +30,21 @@ def save_data(data):
 
 def load_data():
     """Load application data from the JSON database."""
-    with open(DATABASE_FILE, "r", encoding="utf-8") as file:
-        return json.load(file)
-       
+    try:
+        with open(DATABASE_FILE, "r", encoding="utf-8") as file:
+            return json.load(file)
+
+    except FileNotFoundError:
+        return {
+            "users": [],
+            "projects": [],
+            "tasks": []
+        }
+
+    except json.JSONDecodeError:
+        return {
+            "users": [],
+            "projects": [],
+            "tasks": []
+        }
+
