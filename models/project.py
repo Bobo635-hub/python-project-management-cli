@@ -58,6 +58,31 @@ class Project:
         }
 
     @classmethod
+    def from_dict(cls, data, users):
+        """Create a project object and reconnect it to its owner."""
+        owner = next(
+            (user for user in users if user.id == data["owner_id"]),
+            None
+        )
+
+        if owner is None:
+            raise ValueError("Project owner not found.")
+
+        project = cls(
+            data["title"],
+            data["description"],
+            data["due_date"],
+            owner
+        )
+
+        project.id = data["id"]
+
+        if project.id >= cls.next_id:
+            cls.next_id = project.id + 1
+
+        return project
+
+    @classmethod
     def get_all_projects(cls):
         """Return all registered projects."""
         return cls.projects
