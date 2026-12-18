@@ -61,3 +61,46 @@ def serialize_data():
         "projects": [project.to_dict() for project in Project.get_all_projects()],
         "tasks": [task.to_dict() for task in Task.get_all_tasks()]
     }
+
+
+def deserialize_data():
+    """Rebuild all application objects from the JSON database."""
+    from models.user import User
+    from models.project import Project
+    from models.task import Task
+
+    data = load_data()
+
+    # Clear existing collections to prevent duplicate objects.
+    User.users.clear()
+    Project.projects.clear()
+    Task.tasks.clear()
+
+    # Reset ID counters before rebuilding objects.
+    User.next_id = 1
+    Project.next_id = 1
+    Task.next_id = 1
+
+    # Rebuild users first.
+    users = [
+        User.from_dict(user_data)
+        for user_data in data.get("users", [])
+    ]
+
+    # Rebuild projects and reconnect their owners.
+    projects = [
+        Project.from_dict(project_data, users)
+        for project_data in data.get("projects", [])
+    ]
+
+    # Rebuild tasks and reconnect users and projects.
+    tasks = [
+        Task.from_dict(task_data, users, projects)
+        for task_data in data.get("tasks", [])
+    ]
+
+    return {
+        "users": users,
+        "projects": projects,
+        "tasks": tasks
+    }

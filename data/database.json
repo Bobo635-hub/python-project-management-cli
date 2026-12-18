@@ -1,7 +1,9 @@
 {
     "users": [
         {
-            "name": "Alex"
+            "id": 1,
+            "name": "Alex",
+            "email": "alex@email.com"
         }
     ],
     "projects": [],
