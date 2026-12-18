@@ -74,4 +74,15 @@ def add_task(args):
     task = Task(args.title, assigned_user, project)
 
     save_application_data()
-    print(f"Task '{task.title}' added successfully.")        
+    print(f"Task '{task.title}' added successfully.")    
+
+def list_users(args):
+    """Display all registered users."""
+    users = User.get_all_users()
+
+    if not users:
+        print("No users found.")
+        return
+
+    for user in users:
+        print(f"ID: {user.id} | Name: {user.name} | Email: {user.email}")       
