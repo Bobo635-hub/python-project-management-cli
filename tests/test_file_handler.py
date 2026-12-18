@@ -75,3 +75,20 @@ def test_load_data(tmp_path, monkeypatch):
     loaded_data = load_data()
 
     assert loaded_data == data
+
+def test_load_data_when_file_is_missing(tmp_path, monkeypatch):
+    """Test that an empty structure is returned when the file is missing."""
+    test_file = tmp_path / "missing.json"
+
+    monkeypatch.setattr(
+        "utils.file_handler.DATABASE_FILE",
+        str(test_file)
+    )
+
+    data = load_data()
+
+    assert data == {
+        "users": [],
+        "projects": [],
+        "tasks": []
+    }
