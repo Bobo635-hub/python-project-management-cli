@@ -17,3 +17,25 @@ def test_project_creation():
     assert project.description == "Project management application"
     assert project.due_date == "2027-01-30"
     assert project.owner == user
+
+def test_user_can_have_multiple_projects():
+    """Test that a user can own multiple projects."""
+    user = User("Alex", "alex@example.com")
+
+    project1 = Project(
+        "CLI Tool",
+        "Project management application",
+        "2027-01-30",
+        user
+    )
+
+    project2 = Project(
+        "Website",
+        "Business website",
+        "2027-02-15",
+        user
+    )
+
+    assert project1 in user.projects
+    assert project2 in user.projects
+    assert len(user.projects) == 2
