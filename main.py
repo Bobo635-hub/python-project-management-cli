@@ -36,6 +36,41 @@ def add_user(args):
     )
 
 
+def update_user(args):
+    """Update an existing user's name or email."""
+    users = User.get_all_users()
+
+    user = next(
+        (user for user in users if user.id == args.id),
+        None
+    )
+
+    if user is None:
+        console.print(
+            f"[bold red]User with ID {args.id} not found.[/bold red]"
+        )
+        return
+
+    if args.name is None and args.email is None:
+        console.print("[yellow]Provide a new name or email.[/yellow]")
+        return
+
+    try:
+        user.update_details(
+            name=args.name,
+            email=args.email
+        )
+    except ValueError as error:
+        console.print(f"[bold red]{error}[/bold red]")
+        return
+
+    save_application_data()
+
+    console.print(
+        f"[bold green]User with ID {user.id} updated successfully.[/bold green]"
+    )
+
+
 def add_project(args):
     """Create and save a new project."""
     users = User.get_all_users()
@@ -46,21 +81,73 @@ def add_project(args):
     )
 
     if owner is None:
-        console.print(f"[bold red]User '{args.user}' not found.[/bold red]")
+        console.print(
+            f"[bold red]User '{args.user}' not found.[/bold red]"
+        )
         return
 
-    project = Project(
-        args.title,
-        args.description,
-        args.due_date,
-        owner
-    )
+    try:
+        project = Project(
+            args.title,
+            args.description,
+            args.due_date,
+            owner
+        )
+    except ValueError as error:
+        console.print(f"[bold red]{error}[/bold red]")
+        return
 
     save_application_data()
 
     console.print(
         f"Project '[bold green]{project.title}[/bold green]' "
         "added successfully."
+    )
+
+
+def update_project(args):
+    """Update an existing project's details."""
+    projects = Project.get_all_projects()
+
+    project = next(
+        (project for project in projects if project.id == args.id),
+        None
+    )
+
+    if project is None:
+        console.print(
+            f"[bold red]Project with ID {args.id} not found.[/bold red]"
+        )
+        return
+
+    if (
+        args.title is None
+        and args.description is None
+        and args.due_date is None
+    ):
+        console.print(
+            "[yellow]Provide a new title, description or due date.[/yellow]"
+        )
+        return
+
+    try:
+        if args.title is not None:
+            project.title = args.title
+
+        if args.description is not None:
+            project.description = args.description
+
+        if args.due_date is not None:
+            project.due_date = args.due_date
+
+    except ValueError as error:
+        console.print(f"[bold red]{error}[/bold red]")
+        return
+
+    save_application_data()
+
+    console.print(
+        f"[bold green]Project with ID {project.id} updated successfully.[/bold green]"
     )
 
 
@@ -91,13 +178,56 @@ def add_task(args):
         )
         return
 
-    task = Task(args.title, assigned_user, project)
+    try:
+        task = Task(args.title, assigned_user, project)
+    except ValueError as error:
+        console.print(f"[bold red]{error}[/bold red]")
+        return
 
     save_application_data()
 
     console.print(
         f"Task '[bold green]{task.title}[/bold green]' "
         "added successfully."
+    )
+
+
+def update_task(args):
+    """Update an existing task's title or status."""
+    tasks = Task.get_all_tasks()
+
+    task = next(
+        (task for task in tasks if task.id == args.task_id),
+        None
+    )
+
+    if task is None:
+        console.print(
+            f"[bold red]Task with ID {args.task_id} not found.[/bold red]"
+        )
+        return
+
+    if args.title is None and args.status is None:
+        console.print(
+            "[yellow]Provide a new title or status.[/yellow]"
+        )
+        return
+
+    try:
+        if args.title is not None:
+            task.title = args.title
+
+        if args.status is not None:
+            task.status = args.status
+
+    except ValueError as error:
+        console.print(f"[bold red]{error}[/bold red]")
+        return
+
+    save_application_data()
+
+    console.print(
+        f"[bold green]Task with ID {task.id} updated successfully.[/bold green]"
     )
 
 
@@ -223,6 +353,16 @@ def create_parser():
     add_user_parser.add_argument("--email", required=True)
     add_user_parser.set_defaults(func=add_user)
 
+    # Update user command
+    update_user_parser = subparsers.add_parser(
+        "update-user",
+        help="Update an existing user's details"
+    )
+    update_user_parser.add_argument("--id", type=int, required=True)
+    update_user_parser.add_argument("--name")
+    update_user_parser.add_argument("--email")
+    update_user_parser.set_defaults(func=update_user)
+
     # Add project command
     add_project_parser = subparsers.add_parser(
         "add-project",
@@ -234,6 +374,17 @@ def create_parser():
     add_project_parser.add_argument("--due-date", required=True)
     add_project_parser.set_defaults(func=add_project)
 
+    # Update project command
+    update_project_parser = subparsers.add_parser(
+        "update-project",
+        help="Update an existing project's details"
+    )
+    update_project_parser.add_argument("--id", type=int, required=True)
+    update_project_parser.add_argument("--title")
+    update_project_parser.add_argument("--description")
+    update_project_parser.add_argument("--due-date")
+    update_project_parser.set_defaults(func=update_project)
+
     # Add task command
     add_task_parser = subparsers.add_parser(
         "add-task",
@@ -243,6 +394,19 @@ def create_parser():
     add_task_parser.add_argument("--title", required=True)
     add_task_parser.add_argument("--assigned-to", required=True)
     add_task_parser.set_defaults(func=add_task)
+
+    # Update task command
+    update_task_parser = subparsers.add_parser(
+        "update-task",
+        help="Update an existing task's details"
+    )
+    update_task_parser.add_argument("--task-id", type=int, required=True)
+    update_task_parser.add_argument("--title")
+    update_task_parser.add_argument(
+        "--status",
+        choices=["pending", "in progress", "completed"]
+    )
+    update_task_parser.set_defaults(func=update_task)
 
     # List users command
     list_users_parser = subparsers.add_parser(
