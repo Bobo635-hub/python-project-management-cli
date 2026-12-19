@@ -3,20 +3,23 @@
 
 ## Project Overview
 
-The Python Project Management CLI Tool is a command-line application that helps administrators manage users, projects, and tasks.
+The Python Project Management CLI Tool is a command-line application that allows administrators to manage users, projects, and tasks.
 
-The application is built using Python and Object-Oriented Programming (OOP). It uses JSON for data persistence and Rich to display information in formatted terminal tables.
+The application is developed using Python and Object-Oriented Programming (OOP). It uses JSON for data persistence and Rich to display information in formatted terminal tables.
 
 ## Features
 
-- Add and manage users.
-- Create projects and assign them to users.
-- Add tasks to projects and assign them to users.
+- Add and update users.
+- Create and update projects.
+- Add, update, and complete tasks.
+- Assign projects to users.
+- Assign tasks to users and projects.
 - View all registered users, projects, and tasks.
-- Mark tasks as completed.
+- Validate user input using properties and setters.
 - Store application data in a JSON database.
 - Display information using Rich tables.
-- Validate user input through properties and setters.
+- Handle invalid input and missing records.
+- Support automated testing using pytest.
 
 ## Technologies Used
 
@@ -101,17 +104,45 @@ pipenv run python main.py --help
 pipenv run python main.py add-user --name "Rachel" --email "rachel@example.com"
 ```
 
+### Update a User
+
+```bash
+pipenv run python main.py update-user --id 1 --name "Rachel Wanjohi"
+```
+
 ### Add a Project
 
 ```bash
 pipenv run python main.py add-project --user "Rachel" --title "Portfolio Website" --description "Build a personal portfolio website" --due-date "2027-02-15"
 ```
 
+### Update a Project
+
+```bash
+pipenv run python main.py update-project --id 1 --title "Project Management CLI"
+```
+
+You can also update the description or due date using `--description` and `--due-date`.
+
 ### Add a Task
 
 ```bash
 pipenv run python main.py add-task --project "Portfolio Website" --title "Design homepage" --assigned-to "Rachel"
 ```
+
+### Update a Task
+
+```bash
+pipenv run python main.py update-task --task-id 1 --status "in progress"
+```
+
+Available task statuses:
+
+- `pending`
+- `in progress`
+- `completed`
+
+You can also update a task title using `--title`.
 
 ### List Users
 
@@ -151,7 +182,13 @@ Run the complete test suite using:
 pipenv run pytest -v
 ```
 
-The project currently has 22 passing tests covering models, relationships, JSON persistence, and CLI functionality.
+The project currently has **29 passing tests** covering:
+
+- User, project, and task models.
+- Object relationships and validation.
+- JSON file handling and persistence.
+- CLI commands and update functionality.
+- Invalid input handling.
 
 ## Object-Oriented Programming Concepts
 
@@ -162,12 +199,13 @@ The application demonstrates:
 - **Relationships:** Users can own multiple projects, and projects can contain multiple tasks.
 - **Class methods:** Used to create objects from dictionaries and retrieve registered objects.
 - **Serialization:** Objects are converted into dictionaries for JSON storage.
+- **Polymorphism:** The application uses inherited and overridden object representations.
 
 ## Known Limitations
 
-- The application currently provides basic command-line management rather than a graphical interface.
+- The application provides command-line management rather than a graphical interface.
 - Users and projects are identified by their names in some CLI commands, so duplicate names may cause ambiguity.
-- Project due dates are currently stored as strings.
+- Project due dates are stored as strings in YYYY-MM-DD format.
 - The application does not currently support deleting users, projects, or tasks.
 
 ## Author
