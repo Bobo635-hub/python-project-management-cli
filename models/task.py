@@ -6,6 +6,7 @@ class Task:
     next_id = 1
 
     def __init__(self, title, assigned_to, project, status="pending"):
+        """Initialize a task and connect it to its user and project."""
         self.id = Task.next_id
         Task.next_id += 1
 
@@ -25,7 +26,7 @@ class Task:
     @title.setter
     def title(self, value):
         """Set the task title after validation."""
-        if not value or not value.strip():
+        if not isinstance(value, str) or not value.strip():
             raise ValueError("Task title cannot be empty.")
         self._title = value.strip()
 
@@ -39,10 +40,36 @@ class Task:
         """Set the task status after validation."""
         allowed_statuses = ["pending", "in progress", "completed"]
 
-        if value not in allowed_statuses:
+        if not isinstance(value, str) or value not in allowed_statuses:
             raise ValueError("Invalid task status.")
 
         self._status = value
+
+    @property
+    def assigned_to(self):
+        """Return the user assigned to the task."""
+        return self._assigned_to
+
+    @assigned_to.setter
+    def assigned_to(self, value):
+        """Set the assigned user after validation."""
+        if value is None or not hasattr(value, "id"):
+            raise ValueError("Task must be assigned to a valid user.")
+
+        self._assigned_to = value
+
+    @property
+    def project(self):
+        """Return the project that owns the task."""
+        return self._project
+
+    @project.setter
+    def project(self, value):
+        """Set the task project after validation."""
+        if value is None or not callable(getattr(value, "add_task", None)):
+            raise ValueError("Task must belong to a valid project.")
+
+        self._project = value
 
     def mark_completed(self):
         """Mark the task as completed."""
@@ -99,3 +126,11 @@ class Task:
     def __str__(self):
         """Return a readable representation of the task."""
         return f"{self.title} - {self.status}"
+
+    def __repr__(self):
+        """Return an unambiguous representation of the task."""
+        return (
+            f"Task(id={self.id!r}, "
+            f"title={self.title!r}, "
+            f"status={self.status!r})"
+        )

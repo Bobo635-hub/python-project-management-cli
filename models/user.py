@@ -18,6 +18,9 @@ class User(Person):
 
     def add_project(self, project):
         """Add a project to the user's project collection."""
+        if project is None:
+            raise ValueError("Project cannot be empty.")
+
         if project not in self.projects:
             self.projects.append(project)
 
@@ -56,3 +59,10 @@ class User(Person):
     def __str__(self):
         """Return a readable representation of the user."""
         return f"User: {self.name} ({self.email})"
+
+    def __repr__(self):
+        """Return an unambiguous representation of the user."""
+        return (
+            f"User(id={self.id!r}, "
+            f"name={self.name!r}, email={self.email!r})"
+        )
